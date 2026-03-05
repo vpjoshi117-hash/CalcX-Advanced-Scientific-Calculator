@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+:root {
+  --primary: #ff4d6d;
+  --secondary: #c1121f;
+  --dark-bg: #0a0a0a;
+  --light-bg: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --neon-glow: 0 0 10px rgba(255, 77, 109, 0.5);
+  --text-light: #ffffff;
+  --text-dark: #333333;
+}
+
+.dark-mode {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  color: white;
+  min-height: 100vh;
+}
+
+.light-mode {
+  background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+  color: #333;
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: var(--glass-bg);
+  
+  /* Safari support */
+  -webkit-backdrop-filter: blur(10px);
+  
+  /* Standard */
+  backdrop-filter: blur(10px);
+
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+/* Button hover effect */
+button {
+  transition: all 0.3s ease !important;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: var(--neon-glow) !important;
+}
+/* Add to your index.css file */
+
+.light-mode .glass {
+  background: rgba(255, 255, 255, 0.7);
+  color: #222;
+}
+
+.light-mode button {
+  color: #333;
+}
+
+.light-mode input {
+  color: #333;
+}
+
+.light-mode p {
+  color: #444;
+}
+
+/* Fix for history panel in light mode */
+.light-mode .history-item {
+  background: rgba(0, 0, 0, 0.02);
+  color: #222;
+}
+
+/* Fix for formula cards in light mode */
+.light-mode .formula-card {
+  background: rgba(255, 255, 255, 0.7);
+  color: #222;
+}
+
+.light-mode .formula-card p {
+  color: #444;
+}
+/* Category buttons in light mode */
+.light-mode .category-button {
+  color: #333;
+  border: 2px solid #ff4d6d;
+}
+
+.light-mode .category-button.active {
+  color: white;
+  background: #ff4d6d;
+}
